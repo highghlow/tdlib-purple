@@ -16,7 +16,7 @@ Newest first. Each entry: date, item, decision, reasoning.
 ## 2026-10-23 · Full maintainer state initialised
 
 - **Decision:** Added context, standing rules, config, patterns,
-  contributors, notes, work backlog, index, and state.
+  notes, work backlog, index, and state.
 - **Reasoning:** Earlier runs kept only a decision log and ledger, so every
   run re-derived project priorities and policies from scratch.
 

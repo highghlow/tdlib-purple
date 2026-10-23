@@ -11,7 +11,6 @@ phone numbers, or personal data about reporters here.
 | `config.json` | Scoring weights, label taxonomy, stale policy |
 | `decisions.md` | Decision log (newest first) with reasoning |
 | `patterns.md` | Recurring problems and what works |
-| `contributors.md` | Notes on regular contributors |
 | `notes/` | Per-item analysis (`issue-<n>.md`, `pr-<n>.md`) |
 | `work/` | Opportunity backlog and work briefs |
 | `index/items.json` | Machine index of items and relationships |

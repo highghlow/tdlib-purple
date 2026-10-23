@@ -28,4 +28,4 @@
 - **Target Repository:** `adrighem/tdlib-purple`
 - **Actions Completed:**
   - Triaged ISSUE #33: wrong plugin (`telegram-purple`/tgl). Replied, labelled `invalid`, closed as not planned.
-  - Initialised full maintainer state: context, standing rules, config, patterns, contributors, notes, opportunity backlog, index, state.
+  - Initialised full maintainer state: context, standing rules, config, patterns, notes, opportunity backlog, index, state.
