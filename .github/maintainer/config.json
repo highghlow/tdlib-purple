@@ -1,0 +1,50 @@
+{
+  "$comment": "Triage scoring and policy. Higher score = handle sooner.",
+  "repo": "adrighem/tdlib-purple",
+  "defaultBranch": "master",
+  "scoring": {
+    "weights": {
+      "severity": 3,
+      "userImpact": 3,
+      "regression": 2,
+      "actionability": 2,
+      "contributorMomentum": 1,
+      "age": 1
+    },
+    "boosts": {
+      "login": 3,
+      "data-loss": 3,
+      "security": 4,
+      "regression": 2,
+      "has-pr": 2
+    },
+    "penalties": {
+      "wrong-project": -10,
+      "needs-info": -2,
+      "duplicate": -5
+    }
+  },
+  "labels": {
+    "type": ["bug", "enhancement", "feature-request", "documentation", "question", "security"],
+    "area": ["authentication", "login", "phone-number", "compatibility"],
+    "resolution": ["duplicate", "invalid", "wontfix"],
+    "automation": ["ai-triaged", "ai-investigated", "approved", "autorelease: pending", "autorelease: tagged"],
+    "contributor": ["good first issue", "help wanted"]
+  },
+  "stale": {
+    "questionDaysBeforeClose": 30,
+    "exemptLabels": ["security", "help wanted", "good first issue"],
+    "applyToPullRequests": false
+  },
+  "sensitivePaths": [
+    ".github/workflows/",
+    ".github/scripts/",
+    "credentials/",
+    "td",
+    "fmt",
+    "rlottie",
+    "CMakeLists.txt",
+    "package.nix",
+    "flake.nix"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "updated": "2026-10-23",
+  "items": {
+    "ISSUE:3": {"state": "closed", "area": ["display"], "related": []},
+    "ISSUE:8": {"state": "closed", "area": ["forum-topics"], "related": ["PR:12"]},
+    "ISSUE:9": {"state": "closed", "area": ["purple3"], "related": ["PR:13", "PR:16"]},
+    "ISSUE:11": {"state": "closed", "area": ["authentication"], "related": ["ISSUE:19"]},
+    "ISSUE:19": {"state": "closed", "area": ["authentication"], "related": ["PR:20", "ISSUE:11"]},
+    "ISSUE:26": {"state": "closed", "area": ["compatibility", "event-loop"], "related": ["PR:31"]},
+    "ISSUE:27": {"state": "closed", "area": ["contacts", "data-loss"], "related": ["PR:25", "PR:29"]},
+    "ISSUE:33": {"state": "closed", "resolution": "wrong-project", "area": ["authentication"], "related": []},
+    "PR:24": {"state": "merged", "author": "KnutMann", "area": ["contacts"], "related": ["PR:25"]},
+    "PR:25": {"state": "merged", "author": "KnutMann", "area": ["contacts", "data-loss"], "related": ["ISSUE:27"]},
+    "PR:29": {"state": "merged", "author": "KnutMann", "area": ["compatibility"], "related": ["ISSUE:27"]},
+    "PR:30": {"state": "merged", "author": "KnutMann", "area": ["lifecycle"], "related": []},
+    "PR:31": {"state": "merged", "author": "KnutMann", "area": ["compatibility", "event-loop"], "related": ["ISSUE:26"]}
+  }
+}

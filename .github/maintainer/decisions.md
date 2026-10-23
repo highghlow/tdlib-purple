@@ -1,34 +1,58 @@
-# Maintenance Decisions
+# Decisions
 
-## Active Items Under Review
+Newest first. Each entry: date, item, decision, reasoning.
 
-### PR:24 (fix: do not look up a username when filing a known contact into a group)
-- **Status:** Merged [2026-08-14]
-- **Summary:** Fixes contact regrouping bug where filing a contact into a new group asks the server to resolve internal id/secret usernames, causing failure and deleting the contact from the UI. Also fixes parser bug in `purpleBuddyNameToSecretChatId`.
-- **Verdict:** Merged successfully. Excellent quality and correct fix.
+## 2026-10-23 · ISSUE:33 closed as invalid (wrong plugin)
 
-### PR:25 (fix: do not delete a contact that is only unfiled from one group)
-- **Status:** Merged [2026-08-14]
-- **Summary:** Fixes buddy removal where unfiling from one group deletes the contact completely from Telegram. Uses standard `purple_find_buddies()` count to ensure contact is only deleted if count falls to 1.
-- **Verdict:** Merged successfully. Correct and essential fix.
+- **Decision:** Replied, labelled `invalid`, removed `bug` and `ai-triaged`,
+  closed as not planned.
+- **Reasoning:** Log lines `prpl-telegram: tgl requests user input` come from
+  `telegram-purple` (tgl). This plugin logs as `telegram-tdlib`.
+  `API_64BIT_LOGIN_APP_OUTDATED_*` is Telegram rejecting that dead client.
+  +888 Fragment numbers are handled by TDLib (`fragment_prefixes`).
+- **Follow-up:** Bug report form that asks for the log category, so this
+  class of report is caught at filing time (`work/opportunities.md`).
 
-### ISSUE:27 (Removing a contact deletes it and its history with no confirmation. Was disabling the prompt deliberate?)
-- **Status:** Triaged
-- **Summary:** Restores the prompt when `g_requestUiOperations` is true, keeping headless/scripted clients functional while improving standard client UX.
-- **Recommendation:** Implement a conditional prompt with `purple_request_action` when UI operations are available.
+## 2026-10-23 · Full maintainer state initialised
 
-### ISSUE:26 (Scheduling bypasses PurpleEventLoopUiOps, so the plugin does nothing on a UI with its own event loop)
-- **Status:** Triaged - PR Requested [2026-08-14]
-- **Summary:** Bypassing libpurple's event loop abstraction (`PurpleEventLoopUiOps`) by using GLib `GSource` directly causes the plugin to hang indefinitely on non-GLib clients (like `bitlbee`).
-- **Recommendation:** Commented on the issue requesting the custom Purple-2 scheduling backend PR. Detailed analysis saved in `notes/issue-26.md`.
+- **Decision:** Added context, standing rules, config, patterns,
+  contributors, notes, work backlog, index, and state.
+- **Reasoning:** Earlier runs kept only a decision log and ledger, so every
+  run re-derived project priorities and policies from scratch.
 
----
+## 2026-09-12 · Upstream history reconciled
 
-## Handover & Repository Configuration Changes
+- **Decision:** Merged `upstream/master` (ars3niy) with strategy `ours`.
+- **Reasoning:** Makes GitHub recognise shared ancestry without changing
+  the tree. Side effect: about 535 upstream commits now count as reachable
+  from `master`, which inflates "commits behind" numbers on stale clones.
 
-### Release-Please Author Attribution Configuration
-- **Date:** [2026-08-15]
-- **Change:** Enabled `"include-commit-authors": true` in `release-please-config.json`.
-- **Reasoning:** In accordance with repository policies (documented in the global `GEMINI.md`), PR author/contributor names must always be included in the generated changelog for every bullet point they were involved in. This configuration setting ensures that future release-please PRs automatically resolve and append GitHub usernames to changelog bullet points, reducing manual editing effort.
-- **Manual Corrections:** Corrected current release-please PR #28's `CHANGELOG.md` to append the missing `@KnutMann` mentions for all corresponding commits.
+## 2026-08-15 · Changelog author credits
 
+- **Decision:** `"include-commit-authors": true` in
+  `release-please-config.json`.
+- **Reasoning:** Every changelog bullet touched by an external contributor
+  must credit their GitHub username. Corrected PR:28 by hand for
+  @KnutMann.
+
+## 2026-08-15 · PR:29, PR:30, PR:31 merged (@KnutMann)
+
+- **Decision:** Merged after local build and tests.
+- **Reasoning:** PR:31 drives the plugin's GLib context from libpurple's
+  event loop, fixing ISSUE:26 for non-GLib clients (BitlBee). PR:29 and
+  PR:30 harden request UI ops checks and disconnect cleanup.
+
+## 2026-08-14 · ISSUE:27 fixed in-house
+
+- **Decision:** Restore contact deletion confirmation via
+  `purple_request_action`, only when request UI ops exist.
+- **Reasoning:** Interactive clients get a safety prompt; headless and
+  scripted clients keep working. Covered by `DeleteContactWithPrompt` in
+  `test/private-chat-test.cpp`.
+
+## 2026-08-14 · PR:24, PR:25 merged (@KnutMann)
+
+- **Decision:** Merged.
+- **Reasoning:** PR:24 stops username lookups when filing a known contact
+  into a group (and fixes `purpleBuddyNameToSecretChatId` parsing). PR:25
+  only deletes a contact when it is removed from its last group.
