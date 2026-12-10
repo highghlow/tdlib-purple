@@ -744,8 +744,8 @@ void RoomListSession::requestPage()
 
     const ChatId chatId = m_forums[m_forumIndex];
     auto request = td::td_api::make_object<td::td_api::getForumTopics>(
-        chatId.value(), std::string(), m_cursor.date, m_cursor.messageId,
-        m_cursor.topicId, FORUM_TOPICS_PAGE_SIZE);
+        chatId.value(), std::string(), 0, false, false, m_cursor.date,
+        m_cursor.messageId, m_cursor.topicId, FORUM_TOPICS_PAGE_SIZE);
     const std::weak_ptr<RoomListSession> weakSession = shared_from_this();
     owner->transceiver().sendQuery(
         std::move(request),
